@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI File Rename Tool</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI File Rename Tool</h1>
+      <p class="subtitle">Intelligent file naming with MCP filesystem integration</p>
+    </header>
+
+    <main>
+      <!-- Folder Selection Section -->
+      <section class="folder-section">
+        <h2>Select Folder</h2>
+        <div class="folder-input-group">
+          <input
+            type="text"
+            id="folderPath"
+            placeholder="Enter folder path (e.g., /home/user/documents)"
+            class="folder-input"
+          >
+          <button id="loadFolderBtn" class="btn btn-primary">
+            <span class="icon">&#128193;</span> Load Folder
+          </button>
+        </div>
+        <p class="hint">Enter the full path to the folder you want to analyze</p>
+      </section>
+
+      <!-- Action Buttons -->
+      <section class="actions-section" id="actionsSection" style="display: none;">
+        <button id="analyzeAllBtn" class="btn btn-success">
+          <span class="icon">&#129504;</span> Analyze All Files
+        </button>
+        <button id="updateExcelBtn" class="btn btn-info">
+          <span class="icon">&#128200;</span> Update Excel Summary
+        </button>
+        <span id="statusText" class="status-text"></span>
+      </section>
+
+      <!-- Files List -->
+      <section class="files-section" id="filesSection" style="display: none;">
+        <h2>Files in Folder</h2>
+        <div class="files-header">
+          <span class="file-count" id="fileCount">0 files</span>
+        </div>
+        <div class="files-list" id="filesList">
+          <!-- Files will be populated here -->
+        </div>
+      </section>
+
+      <!-- Selected File Analysis -->
+      <section class="analysis-section" id="analysisSection" style="display: none;">
+        <h2>File Analysis</h2>
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <h3 id="currentFileName">filename.txt</h3>
+            <span class="badge" id="confidenceBadge">-</span>
+          </div>
+
+          <div class="analysis-content">
+            <div class="analysis-row">
+              <label>Theme:</label>
+              <span id="fileTheme">-</span>
+            </div>
+            <div class="analysis-row">
+              <label>Summary:</label>
+              <p id="fileSummary">-</p>
+            </div>
+            <div class="analysis-row">
+              <label>Suggested Name:</label>
+              <div class="suggested-name-group">
+                <input type="text" id="suggestedName" class="suggested-input" readonly>
+                <button id="editSuggestedBtn" class="btn btn-small btn-secondary">Edit</button>
+              </div>
+            </div>
+            <div class="analysis-row">
+              <label>Reasoning:</label>
+              <p id="nameReasoning">-</p>
+            </div>
+          </div>
+
+          <div class="analysis-actions">
+            <button id="renameBtn" class="btn btn-primary btn-large">
+              <span class="icon">&#10003;</span> Rename File
+            </button>
+            <button id="skipBtn" class="btn btn-secondary">Skip</button>
+            <button id="addToExcelBtn" class="btn btn-info">
+              <span class="icon">&#128203;</span> Add to Excel
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p id="loadingText">Loading...</p>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div class="toast-container" id="toastContainer"></div>
+    </main>
+
+    <footer>
+      <p>Powered by Claude AI and MCP Filesystem</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

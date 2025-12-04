@@ -1,0 +1,31 @@
+{
+  "name": "ai-file-rename-tool",
+  "version": "1.0.0",
+  "description": "AI-powered file renaming tool with MCP filesystem integration",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "mcp-server": "npx @modelcontextprotocol/server-filesystem"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.18.2",
+    "xlsx": "^0.18.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server-filesystem": "^0.6.2"
+  },
+  "keywords": [
+    "mcp",
+    "file-rename",
+    "ai",
+    "filesystem"
+  ],
+  "author": "",
+  "license": "MIT"
+}
